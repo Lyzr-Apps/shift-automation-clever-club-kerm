@@ -1,0 +1,68 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Shift Details Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "shift_allowance_agent",
+      "type": "Agent",
+      "label": "Shift Allowance Processor Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699995bd07c56565c384ba9d"
+    },
+    {
+      "id": "payroll_notification_agent",
+      "type": "Agent",
+      "label": "Payroll Notification Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699995cdc0124996c6a94b33"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "shift_allowance_agent"
+    },
+    {
+      "source": "shift_allowance_agent",
+      "target": "payroll_notification_agent"
+    },
+    {
+      "source": "payroll_notification_agent",
+      "target": "output_node"
+    }
+  ],
+  "agents": {
+    "shift_allowance_agent": {
+      "agent_id": "699995bd07c56565c384ba9d",
+      "name": "Shift Allowance Processor Agent",
+      "description": "Receives shift details (employee name, shift type, date, hours worked), applies configured allowance rules (night shift premium, overtime rates, weekend bonuses), calculates total allowance per employee, and returns a structured summary table",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.1,
+      "top_p": 1,
+      "file_output": true,
+      "tools": []
+    },
+    "payroll_notification_agent": {
+      "agent_id": "699995cdc0124996c6a94b33",
+      "name": "Payroll Notification Agent",
+      "description": "Composes a professional summary email with the shift allowance details and sends it to the finance/payroll team via Gmail",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "file_output": false,
+      "tools": ["GMAIL_SEND_EMAIL"]
+    }
+  }
+}

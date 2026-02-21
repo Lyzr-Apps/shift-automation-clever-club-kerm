@@ -1,0 +1,62 @@
+{
+  "agent_name": "Shift Allowance Processor Agent",
+  "agent_id": "699995bd07c56565c384ba9d",
+  "description": "Receives shift details (employee name, shift type, date, hours worked), applies configured allowance rules (night shift premium, overtime rates, weekend bonuses), calculates total allowance per employee, and returns a structured summary table",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "batch_summary": {
+      "total_employees": "number",
+      "total_allowance": "number",
+      "date_range": "string",
+      "batch_name": "string"
+    },
+    "employees": [
+      {
+        "employee_name": "string",
+        "shift_type": "string",
+        "date": "string",
+        "hours_worked": "number",
+        "base_rate": "number",
+        "overtime_hours": "number",
+        "overtime_rate": "number",
+        "regular_pay": "number",
+        "overtime_pay": "number",
+        "total_allowance": "number",
+        "remarks": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "batch_summary": {
+      "total_employees": 0,
+      "total_allowance": 0,
+      "date_range": "sample string",
+      "batch_name": "sample string"
+    },
+    "employees": [
+      {
+        "employee_name": "sample string",
+        "shift_type": "sample string",
+        "date": "sample string",
+        "hours_worked": 0,
+        "base_rate": 0,
+        "overtime_hours": 0,
+        "overtime_rate": 0,
+        "regular_pay": 0,
+        "overtime_pay": 0,
+        "total_allowance": 0,
+        "remarks": "sample string"
+      }
+    ]
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

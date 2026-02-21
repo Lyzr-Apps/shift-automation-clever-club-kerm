@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "agents": {
+    "shift_allowance_agent": {
+      "agent_id": "699995bd07c56565c384ba9d",
+      "name": "Shift Allowance Processor Agent",
+      "type": "independent",
+      "file_output": true,
+      "tools": []
+    },
+    "payroll_notification_agent": {
+      "agent_id": "699995cdc0124996c6a94b33",
+      "name": "Payroll Notification Agent",
+      "type": "independent",
+      "file_output": false,
+      "tools": ["GMAIL_SEND_EMAIL"]
+    }
+  },
+  "agent_ids": [
+    "699995bd07c56565c384ba9d",
+    "699995cdc0124996c6a94b33"
+  ]
+}

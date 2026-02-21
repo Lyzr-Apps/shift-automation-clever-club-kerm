@@ -1,0 +1,30 @@
+{
+  "agent_name": "Payroll Notification Agent",
+  "agent_id": "699995cdc0124996c6a94b33",
+  "description": "Composes a professional summary email with the shift allowance details and sends it to the finance/payroll team via Gmail",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "message": "string",
+    "email_sent_to": "string",
+    "email_subject": "string",
+    "summary": "string"
+  },
+  "example_response": {
+    "status": "sample string",
+    "message": "sample string",
+    "email_sent_to": "sample string",
+    "email_subject": "sample string",
+    "summary": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}
